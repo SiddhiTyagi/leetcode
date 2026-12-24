@@ -4,20 +4,13 @@ class Solution {
             return false;
         }
 
-        String s = String.valueOf(x);
+        int reverse = 0, temp = x;
 
-        int i = 0;
-        int j = s.length() - 1;
-
-        while (i < j) {
-            if (s.charAt(i) != s.charAt(j)) {
-                return false;
-            }
-
-            i++;
-            j--;
+        while (temp > 0){
+            int d = temp % 10;
+            reverse = (reverse * 10) + d;
+            temp = temp / 10;
         }
-
-        return true;
+        return reverse == x;
     }
 }
